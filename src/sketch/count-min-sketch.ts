@@ -1,7 +1,7 @@
-import BaseFilter from '../base-filter'
-import CountingFilter from '../interfaces/counting-filter'
-import {ExportedBigInt, HashableInput, SeedType} from '../types'
-import {allocateArray, exportBigInt, importBigInt} from '../utils'
+import BaseFilter from '../base-filter.js'
+import CountingFilter from '../interfaces/counting-filter.js'
+import {ExportedBigInt, HashableInput, SeedType} from '../types.js'
+import {allocateArray, exportBigInt, importBigInt} from '../utils.js'
 
 export type ExportedCountMinSketch = {
   _seed: ExportedBigInt

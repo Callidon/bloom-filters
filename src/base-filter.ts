@@ -1,7 +1,7 @@
 import seedrandom, {PRNG} from 'seedrandom'
-import Hashing from './hashing'
-import {getDefaultSeed} from './utils'
-import { SeedType } from './types'
+import Hashing from './hashing.js'
+import {getDefaultSeed} from './utils.js'
+import {SeedType} from './types.js'
 
 /**
  * A base class for implementing probailistic filters

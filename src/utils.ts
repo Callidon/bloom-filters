@@ -1,4 +1,4 @@
-import {ExportedBigInt} from './types'
+import {ExportedBigInt} from './types.js'
 
 /**
  * Create a new array fill with a base value

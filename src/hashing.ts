@@ -1,11 +1,11 @@
-import {bigIntToNumber, getBigIntAbs, getDefaultSeed} from './utils'
+import {bigIntToNumber, getBigIntAbs, getDefaultSeed} from './utils.js'
 import {
   HashableInput,
   SeedType,
   TwoHashes,
   TwoHashesIntAndString,
   TwoHashesTemplated,
-} from './types'
+} from './types.js'
 import {xxh64} from '@node-rs/xxhash'
 
 export default class Hashing implements Hashing {
