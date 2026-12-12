@@ -1,5 +1,6 @@
 import {expect, test, describe} from '@jest/globals'
 import InvertibleBloomFilter from 'bloom-filters/iblt/invertible-bloom-lookup-tables'
+import Cell from 'bloom-filters/iblt/cell'
 import {exportBigInt, randomInt} from 'bloom-filters/utils'
 import random from 'random'
 import range from 'lodash/range'
@@ -174,5 +175,77 @@ describe('Invertible Bloom Lookup Tables', () => {
           )
         })
       })
+  })
+
+  describe('#genIndexes', () => {
+    test.each([
+      [100, 1.5, 3],
+      [100, 2, 6],
+      [10, 2, 6],
+      [1, 1, 4],
+    ])(
+      'should give distinct indexes, one per sub-table (d=%d, alpha=%d, hashCount=%d)',
+      (differences, ratio, hashes) => {
+        const iblt = new InvertibleBloomFilter(differences, ratio, hashes)
+        const subSize = iblt._size / hashes
+        expect(Number.isInteger(subSize)).toBe(true)
+        for (let i = 0; i < 1000; i++) {
+          const indexes = iblt.genIndexes(`key-${i}`)
+          expect(indexes).toHaveLength(hashes)
+          expect(new Set(indexes).size).toEqual(hashes)
+          indexes.forEach((index, n) => {
+            expect(Math.floor(index / subSize)).toEqual(n)
+          })
+        }
+      }
+    )
+  })
+
+  describe('#decode with many sets of keys', () => {
+    // Decoding is probabilistic: it depends on the cells of the differences.
+    // So it is checked over many sets of keys, with the default parameters.
+    test('should decode the differences with the default alpha and hashCount', () => {
+      const runs = 50
+      let decoded = 0
+      for (let run = 0; run < runs; run++) {
+        const local = new InvertibleBloomFilter(d)
+        const remote = new InvertibleBloomFilter(d)
+        const additional: string[] = []
+        const missing: string[] = []
+        for (let i = 0; i < keys; i++) {
+          const key = `run-${run}-key-${i}`
+          if (i < keys - d) {
+            local.add(key)
+            remote.add(key)
+          } else if (i % 2 === 0) {
+            additional.push(key)
+            local.add(key)
+          } else {
+            missing.push(key)
+            remote.add(key)
+          }
+        }
+        const res = local.substract(remote).decode()
+        if (res.success) {
+          decoded++
+          // an element must never be reported on the wrong side
+          expect(res.additional.sort()).toEqual(additional.sort())
+          expect(res.missing.sort()).toEqual(missing.sort())
+        }
+      }
+      expect(decoded / runs).toBeGreaterThanOrEqual(0.95)
+    })
+  })
+
+  describe('Cell', () => {
+    test('should not be equal to a cell with a longer or a shorter sum', () => {
+      const cell = new Cell(Uint8Array.from([1, 2]), 5, 1)
+      expect(cell.equals(new Cell(Uint8Array.from([1, 2]), 5, 1))).toBe(true)
+      expect(cell.equals(new Cell(Uint8Array.from([1, 2, 3]), 5, 1))).toBe(
+        false
+      )
+      expect(cell.equals(new Cell(Uint8Array.from([1]), 5, 1))).toBe(false)
+      expect(new Cell(Uint8Array.from([]), 5, 1).equals(cell)).toBe(false)
+    })
   })
 })

@@ -11,6 +11,8 @@ A new major version is released whenever a change affects the hashing/indexing s
 ### Fixed
 
 - **BREAKING:** `HyperLogLog#count()` returned about half of the true cardinality for small sets (estimate below `5m/2`) and overestimated just above that threshold. Registers now store the 1-based rank of the leftmost 1-bit, as in the original algorithm. Register values change, so sketches exported with a previous version must be rebuilt ([#131](https://github.com/Callidon/bloom-filters/issues/131)).
+- **BREAKING:** the Invertible Bloom Lookup Table often failed to decode, and could report an element on the wrong side: with the default parameters, only about a third of the sets of 100 differences were decoded. Two cells of an element could be the same one. The table is now split in one part per hash function, so the cells of an element are always distinct. The cells of the elements change, so the tables must be rebuilt.
+- `Cell#equals` returned true for two cells whose sums have different lengths.
 - The ES module build could not be loaded by Node.js: `import {BloomFilter} from 'bloom-filters'` failed, only `require` worked. The files of `dist/esm` are now marked as ES modules and their relative imports have a file extension ([#84](https://github.com/Callidon/bloom-filters/issues/84)).
 - The `main` field of `package.json` pointed to a file that does not exist.
 - Each entry of the `exports` field now gives its own type declarations for `import` and for `require`.

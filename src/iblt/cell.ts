@@ -79,7 +79,7 @@ export default class Cell {
   }
 
   public arrayEqual(a: Uint8Array, b: Uint8Array): boolean {
-    return a.every((v, i) => v === b[i])
+    return a.length === b.length && a.every((v, i) => v === b[i])
   }
 
   /**
