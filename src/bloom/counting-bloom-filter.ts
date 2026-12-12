@@ -1,9 +1,9 @@
-import BaseFilter from '../base-filter'
-import WritableFilter from '../interfaces/writable-filter'
-import {optimalFilterSize, optimalHashes} from '../formulas'
-import {allocateArray, exportBigInt, importBigInt} from '../utils'
-import {ExportedBigInt} from '../types'
-import {HashableInput} from '../types'
+import BaseFilter from '../base-filter.js'
+import WritableFilter from '../interfaces/writable-filter.js'
+import {optimalFilterSize, optimalHashes} from '../formulas.js'
+import {allocateArray, exportBigInt, importBigInt} from '../utils.js'
+import {ExportedBigInt} from '../types.js'
+import {HashableInput} from '../types.js'
 
 export type ExportedCountingBloomFilter = {
   _seed: ExportedBigInt

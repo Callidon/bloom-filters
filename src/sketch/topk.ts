@@ -1,8 +1,8 @@
-import BaseFilter from '../base-filter'
-import {ExportedBigInt, SeedType} from '../types'
-import {exportBigInt, importBigInt} from '../utils'
-import CountMinSketch, {ExportedCountMinSketch} from './count-min-sketch'
-import sortedIndexBy from 'lodash/sortedIndexBy'
+import BaseFilter from '../base-filter.js'
+import {ExportedBigInt, SeedType} from '../types.js'
+import {exportBigInt, importBigInt} from '../utils.js'
+import CountMinSketch, {ExportedCountMinSketch} from './count-min-sketch.js'
+import sortedIndexBy from 'lodash/sortedIndexBy.js'
 
 /**
  * An element in a MinHeap

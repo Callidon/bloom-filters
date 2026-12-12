@@ -1,10 +1,10 @@
-import ClassicFilter from '../interfaces/classic-filter'
-import BaseFilter from '../base-filter'
-import BitSet, {ExportedBitSet} from './bit-set'
-import {optimalFilterSize, optimalHashes} from '../formulas'
-import {exportBigInt, importBigInt} from '../utils'
-import {ExportedBigInt} from '../types'
-import {HashableInput, SeedType} from '../types'
+import ClassicFilter from '../interfaces/classic-filter.js'
+import BaseFilter from '../base-filter.js'
+import BitSet, {ExportedBitSet} from './bit-set.js'
+import {optimalFilterSize, optimalHashes} from '../formulas.js'
+import {exportBigInt, importBigInt} from '../utils.js'
+import {ExportedBigInt} from '../types.js'
+import {HashableInput, SeedType} from '../types.js'
 
 export type ExportedBloomFilter = {
   _size: number

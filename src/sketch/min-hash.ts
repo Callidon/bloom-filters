@@ -1,6 +1,6 @@
-import BaseFilter from '../base-filter'
-import {ExportedBigInt} from '../types'
-import {allocateArray, exportBigInt, importBigInt} from '../utils'
+import BaseFilter from '../base-filter.js'
+import {ExportedBigInt} from '../types.js'
+import {allocateArray, exportBigInt, importBigInt} from '../utils.js'
 
 export type ExportedMinHash = {
   _seed: ExportedBigInt

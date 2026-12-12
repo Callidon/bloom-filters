@@ -1,6 +1,6 @@
-import WritableFilter from '../interfaces/writable-filter'
-import BaseFilter from '../base-filter'
-import Bucket, {ExportedBucket} from './bucket'
+import WritableFilter from '../interfaces/writable-filter.js'
+import BaseFilter from '../base-filter.js'
+import Bucket, {ExportedBucket} from './bucket.js'
 import {
   allocateArray,
   bigIntToNumber,
@@ -8,9 +8,9 @@ import {
   getBigIntAbs,
   importBigInt,
   randomInt,
-} from '../utils'
-import {ExportedBigInt} from '../types'
-import {HashableInput} from '../types'
+} from '../utils.js'
+import {ExportedBigInt} from '../types.js'
+import {HashableInput} from '../types.js'
 
 export type ExportedCuckooFilter = {
   _size: number
