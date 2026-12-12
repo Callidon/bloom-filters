@@ -249,7 +249,9 @@
   "scripts": {
     "build": "tsc && tsc -p tsconfig.esm.json && node scripts/mark-module-types.js",
     "pretest": "yarn clean && yarn lint && yarn build",
-    "test": "jest",
+    "test": "yarn test:native && yarn test:wasm",
+    "test:native": "jest",
+    "test:wasm": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.wasm.config.js",
     "doc": "typedoc --sort alphabetical --out docs/ --emit both --includeVersion src/api.ts",
     "lint": "yarn prettier && yarn slint && yarn tlint",
     "slint": "eslint src --fix",
