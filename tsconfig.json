@@ -8,13 +8,19 @@
     "declaration": true,
     "strict": true,
     "allowJs": true,
-    "esModuleInterop": true
+    "esModuleInterop": true,
+    // "#xxhash" is resolved by the package.json written in each build output
+    "paths": {
+      "#xxhash": ["./src/xxhash.ts"]
+    }
   },
   "include": [
       "./src/**/*",
   ],
   "exclude": [
     "node_modules/",
-    "tests/"
+    "tests/",
+    // uses a top-level await, which CommonJS does not have: only in the ES module build
+    "src/xxhash.wasm.ts"
   ]
 }

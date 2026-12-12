@@ -5,5 +5,9 @@
       "target": "es2023",
       "moduleResolution": "node",
       "outDir": "./dist/esm"
-    }
+    },
+    "exclude": [
+      "node_modules/",
+      "tests/"
+    ]
   }

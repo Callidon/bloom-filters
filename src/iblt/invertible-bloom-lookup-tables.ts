@@ -3,8 +3,23 @@ import WritableFilter from '../interfaces/writable-filter.js'
 import Cell, {ExportedCell} from './cell.js'
 import {allocateArray, exportBigInt, importBigInt} from '../utils.js'
 import {ExportedBigInt} from '../types.js'
-import {xxh3} from '@node-rs/xxhash'
+import {xxh64} from '#xxhash'
 import {SeedType} from '../types.js'
+
+/**
+ * Hash a value into 128 bits, as an hexadecimal string of 32 characters.
+ * It is made of two XXH64 hashes with different seeds.
+ * @param value - The value to hash
+ * @param seed - The seed of the hash function
+ * @return The hash as an hexadecimal string
+ */
+function hash128(value: Uint8Array, seed: bigint): string {
+  const high = xxh64(value, seed),
+    low = xxh64(value, seed + 0x9e3779b97f4a7c15n)
+  return (
+    high.toString(16).padStart(16, '0') + low.toString(16).padStart(16, '0')
+  )
+}
 
 /**
  * The reason why an Invertible Bloom Lookup Table decoding operation has failed
@@ -169,7 +184,7 @@ export default class InvertibleBloomFilter
 
   public genHash(element: string): number {
     const value = InvertibleBloomFilter.encoder.encode(element),
-      hash = xxh3.xxh128(value, BigInt(125)).toString(16),
+      hash = hash128(value, BigInt(125)),
       match = hash.match(/../g)!,
       digest = new Uint8Array(match.map(h => parseInt(h, 16)))
     let h = 0
@@ -186,7 +201,7 @@ export default class InvertibleBloomFilter
     let k = 0,
       salt = BigInt(0)
     while (k < this._hashCount) {
-      const hash = xxh3.xxh128(value, salt).toString(16),
+      const hash = hash128(value, salt),
         match = hash.match(/../g)!,
         digest = new Uint8Array(match.map(h => parseInt(h, 16)))
       salt++

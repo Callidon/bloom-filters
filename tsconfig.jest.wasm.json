@@ -1,0 +1,7 @@
+{
+    "extends": "./tsconfig.jest.json",
+    "compilerOptions": {
+        // the tests are compiled as ES modules too, with the files of dist/esm
+        "rootDir": "."
+    }
+}

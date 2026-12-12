@@ -1,7 +1,7 @@
 import BaseFilter from '../base-filter.js'
 import {allocateArray, exportBigInt, importBigInt} from '../utils.js'
 import {ExportedBigInt, HashableInput} from '../types.js'
-import {xxh3} from '@node-rs/xxhash'
+import {xxh64} from '#xxhash'
 
 // 2^32, computed as a constant as we use it a lot in the HyperLogLog algorithm
 const TWO_POW_32 = 2 ** 32
@@ -93,8 +93,7 @@ export default class HyperLogLog extends BaseFilter {
    * @param element - Element to add
    */
   public update(element: HashableInput): void {
-    const x = xxh3
-        .xxh64(element, BigInt(this.seed))
+    const x = xxh64(element, BigInt(this.seed))
         .toString(2)
         .padStart(this.HASH_SIZE, '0'),
       k = this.HASH_SIZE - this._b,

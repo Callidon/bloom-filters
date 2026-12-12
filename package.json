@@ -249,7 +249,9 @@
   "scripts": {
     "build": "tsc && tsc -p tsconfig.esm.json && node scripts/mark-module-types.js",
     "pretest": "yarn clean && yarn lint && yarn build",
-    "test": "jest",
+    "test": "yarn test:native && yarn test:wasm",
+    "test:native": "jest",
+    "test:wasm": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.wasm.config.js",
     "doc": "typedoc --sort alphabetical --out docs/ --emit both --includeVersion src/api.ts",
     "lint": "yarn prettier && yarn slint && yarn tlint",
     "slint": "eslint src --fix",
@@ -314,13 +316,14 @@
     "typescript": "5.8.3"
   },
   "dependencies": {
-    "@node-rs/xxhash": "^1.7.6",
+    "@node-rs/xxhash": "^1.7.8",
     "@types/seedrandom": "^3.0.8",
     "base64-arraybuffer": "^1.0.2",
     "is-buffer": "^2.0.5",
     "lodash": "^4.17.21",
     "reflect-metadata": "^0.2.2",
-    "seedrandom": "^3.0.5"
+    "seedrandom": "^3.0.5",
+    "xxhash-wasm": "^1.1.0"
   },
   "prettier": {
     "semi": false,

@@ -2,7 +2,7 @@ import BaseFilter from '../base-filter.js'
 import {allocateArray, exportBigInt, importBigInt} from '../utils.js'
 import {ExportedBigInt} from '../types.js'
 import {HashableInput, SeedType} from '../types.js'
-import {xxh3} from '@node-rs/xxhash'
+import {xxh64} from '#xxhash'
 
 export type XorSize = 8 | 16 | 32 | 64
 export type ExportedXorFilter = {
@@ -136,7 +136,7 @@ export default class XorFilter extends BaseFilter {
    * @private
    */
   public _hash64(element: HashableInput, seed: SeedType): bigint {
-    return xxh3.xxh64(element, BigInt(seed))
+    return xxh64(element, BigInt(seed))
   }
 
   /**
