@@ -195,6 +195,11 @@ export default class InvertibleBloomFilter
     return h
   }
 
+  /**
+   * Compute the indexes of the cells of an element: one per hash function, all distinct
+   * @param element - The element to hash
+   * @return The indexes of the cells of the element
+   */
   public genIndexes(element: string): number[] {
     const value = InvertibleBloomFilter.encoder.encode(element),
       indexes = new Array<number>(this._hashCount)
@@ -216,7 +221,13 @@ export default class InvertibleBloomFilter
         k++
       }
     }
-    return indexes.map(idx => Math.abs(idx % this._size))
+    // The table is split in one sub-table per hash function, and the i-th
+    // index goes in the i-th sub-table. So the indexes of an element are always
+    // distinct, as required by the decoding: an element added twice in the
+    // same cell is counted twice but disappears from its XOR sums.
+    // The constructor makes the size a multiple of the number of hash functions.
+    const subSize = this._size / this._hashCount
+    return indexes.map((idx, i) => i * subSize + ((idx >>> 0) % subSize))
   }
 
   /**
