@@ -107,6 +107,8 @@ describe('CuckooFilter', () => {
     })
 
     test('should not rollback to its initial state in case the filter is full with option add(x, false, true)', () => {
+      // maxKicks = 1: with more kicks, the kicks can undo each other in buckets of size 1,
+      // and the filter would end up unchanged
       const filter = new CuckooFilter(10, 3, 1, 1)
       for (let i = 0; filter._filter.some(bucket => bucket.isFree()); i++) {
         filter.add('' + i)
@@ -236,6 +238,31 @@ describe('CuckooFilter', () => {
       ).toEqual(true)
     })
   })
+  describe('#from', () => {
+    test.each([
+      [10, 4],
+      [100, 4],
+      [1000, 4],
+      [100, 2],
+      [1000, 2],
+    ])(
+      'should contain all of %d elements, bucketSize = %d',
+      (max, bucketSize) => {
+        const items = Array.from({length: max}, (_, i) => '' + i)
+        const filter = CuckooFilter.from(items, 0.01, bucketSize)
+        for (const item of items) {
+          expect(filter.has(item)).toEqual(true)
+        }
+        expect(filter.length).toEqual(max)
+      }
+    )
+
+    test('should throw when an element cannot be inserted', () => {
+      // the same element has the same two buckets each time, so only 2 * 4 copies fit
+      expect(() => CuckooFilter.from(Array(9).fill('alice'), 0.01)).toThrow()
+    })
+  })
+
   describe('#create', () => {
     test.each([
       [10, 4],

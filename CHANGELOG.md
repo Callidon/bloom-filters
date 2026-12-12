@@ -11,6 +11,7 @@ A new major version is released whenever a change affects the hashing/indexing s
 ### Fixed
 
 - **BREAKING:** `HyperLogLog#count()` returned about half of the true cardinality for small sets (estimate below `5m/2`) and overestimated just above that threshold. Registers now store the 1-based rank of the leftmost 1-bit, as in the original algorithm. Register values change, so sketches exported with a previous version must be rebuilt ([#131](https://github.com/Callidon/bloom-filters/issues/131)).
+- **BREAKING:** `CuckooFilter#has()` and `CuckooFilter#remove()` did not find an element after a kick moved its fingerprint to its other bucket, unless the number of buckets was a power of two. The other bucket is now computed from the bucket index and the fingerprint, the same way in both directions. `CuckooFilter.create()` sizes filters for a load of 50%, 75% and 85% with buckets of size 1, 2-3 and 4 or more, and `CuckooFilter.from()` throws instead of dropping an element it cannot insert. Filters exported with a previous version must be rebuilt ([#68](https://github.com/Callidon/bloom-filters/issues/68)).
 
 ### Changed
 

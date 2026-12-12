@@ -36,8 +36,9 @@ function computeFingerpintLength(size: number, rate: number): number {
 }
 
 /**
- * Compute the load that a cuckoo filter can reach before insertions start to fail
- * (see section 5.1 of the paper)
+ * Compute the load used to size a cuckoo filter. Section 5.1 of the paper gives the load
+ * that can be reached before insertions start to fail: 50%, 84% and 95% for buckets of
+ * size 1, 2 and 4. These are limits, so buckets of size 2 and more keep some headroom.
  * @param  bucketSize - The size of the buckets in the filter
  * @return The maximum load
  * @private
@@ -46,7 +47,7 @@ function computeMaxLoad(bucketSize: number): number {
   if (bucketSize === 1) {
     return 0.5
   }
-  return bucketSize < 4 ? 0.84 : 0.955
+  return bucketSize < 4 ? 0.75 : 0.85
 }
 
 /**
@@ -116,6 +117,7 @@ export default class CuckooFilter
    * @param  bucketSize - The number of buckets desired per cell
    * @param  maxKicks - The number of kicks done when a collision occurs
    * @return A new Cuckoo Filter filled with the iterable's elements
+   * @throws Error if an element cannot be inserted
    */
   public static from(
     items: Iterable<HashableInput>,
@@ -130,7 +132,7 @@ export default class CuckooFilter
         bucketSize,
         maxKicks
       )
-    array.forEach(item => filter.add(item))
+    array.forEach(item => filter.add(item, true))
     return filter
   }
 
