@@ -6,7 +6,7 @@ import {
   TwoHashesIntAndString,
   TwoHashesTemplated,
 } from './types.js'
-import {xxh64} from '@node-rs/xxhash'
+import {xxh64} from '#xxhash'
 
 export default class Hashing implements Hashing {
   /**

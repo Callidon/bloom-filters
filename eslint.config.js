@@ -22,7 +22,7 @@ module.exports = [
             parser,
             parserOptions: {
                 ecmaVersion: '2023',
-                project: ['tsconfig.json', './tsconfig.eslint.json'],
+                project: ['tsconfig.json', './tsconfig.esm.json', './tsconfig.eslint.json'],
             },
             globals: {
                 ...globals.browser,

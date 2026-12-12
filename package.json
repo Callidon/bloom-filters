@@ -314,13 +314,14 @@
     "typescript": "5.8.3"
   },
   "dependencies": {
-    "@node-rs/xxhash": "^1.7.6",
+    "@node-rs/xxhash": "^1.7.8",
     "@types/seedrandom": "^3.0.8",
     "base64-arraybuffer": "^1.0.2",
     "is-buffer": "^2.0.5",
     "lodash": "^4.17.21",
     "reflect-metadata": "^0.2.2",
-    "seedrandom": "^3.0.5"
+    "seedrandom": "^3.0.5",
+    "xxhash-wasm": "^1.1.0"
   },
   "prettier": {
     "semi": false,

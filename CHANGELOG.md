@@ -15,8 +15,13 @@ A new major version is released whenever a change affects the hashing/indexing s
 - The `main` field of `package.json` pointed to a file that does not exist.
 - Each entry of the `exports` field now gives its own type declarations for `import` and for `require`.
 
+### Added
+
+- Web browser support without native code: a bundler targeting a Web browser now uses [`xxhash-wasm`](https://github.com/jungomi/xxhash-wasm), with the same hashes as Node.js. The library must be loaded with `import` in a browser bundle; with `require`, it fails with a message telling so. Node.js keeps `@node-rs/xxhash`.
+
 ### Changed
 
+- **BREAKING:** the XOR filter, the HyperLogLog and the Invertible Bloom Lookup Table now use XXH64 instead of XXH3, like the other filters. Their hashes change, so they must be rebuilt.
 - **BREAKING:** hashing now relies only on `@node-rs/xxhash` with `bigint` values ([#90](https://github.com/Callidon/bloom-filters/pull/90)).
 - **BREAKING:** removed the usages of `Buffer` and of the `long` package, and reworked the ESM/CJS imports ([#86](https://github.com/Callidon/bloom-filters/pull/86)).
 - Major dependency upgrades ([#76](https://github.com/Callidon/bloom-filters/pull/76), [#89](https://github.com/Callidon/bloom-filters/pull/89)).
