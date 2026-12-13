@@ -283,6 +283,19 @@ describe('CuckooFilter', () => {
         expect(filter.length).toEqual(max)
       }
     )
+
+    test('should fit 10 and 20 elements with seeds 0 to 199', () => {
+      // small filters have few buckets, and an element's two buckets are often the same one
+      for (const max of [10, 20]) {
+        for (let seed = 0; seed < 200; seed++) {
+          const filter = CuckooFilter.create(max, 0.01)
+          filter.seed = BigInt(seed)
+          for (let i = 0; i < max; i++) {
+            expect(filter.add('' + i)).toEqual(true)
+          }
+        }
+      }
+    })
   })
 
   describe('Performance test', () => {

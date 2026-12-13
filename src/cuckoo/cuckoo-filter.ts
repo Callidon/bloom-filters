@@ -105,8 +105,10 @@ export default class CuckooFilter
     bucketSize = 4,
     maxKicks = 500
   ): CuckooFilter {
+    // One more bucket: a small filter has only a few buckets, and an element's
+    // two buckets are then often the same one, so inserts fail now and then
     const fl = computeFingerpintLength(bucketSize, errorRate),
-      capacity = Math.ceil(size / bucketSize / computeMaxLoad(bucketSize))
+      capacity = Math.ceil(size / bucketSize / computeMaxLoad(bucketSize)) + 1
     return new CuckooFilter(capacity, fl, bucketSize, maxKicks)
   }
 
